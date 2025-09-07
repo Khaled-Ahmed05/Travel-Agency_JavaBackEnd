@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking Confirmation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .confirmation-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            width: 60%;
+            margin: 0 auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .confirmation-container h2 {
+            text-align: center;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-container p {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .confirmation-container .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .confirmation-container button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .confirmation-container button:hover {
+            background-color: #2980b9;
+        }
+
+        .confirmation-container hr {
+            border: none;
+            height: 1px;
+            background-color: #ddd;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="confirmation-container">
+    <h2>Booking Confirmation</h2>
+    <p><strong>Hotel:</strong> <span th:text="${hotel.name}"></span></p>
+    <p><strong>Room:</strong> <span th:text="${room.type}"></span></p>
+    <p><strong>Price:</strong> $<span th:text="${room.pricePerNight}"></span></p>
+    <p><strong>Availability:</strong> <span th:text="${room.available ? 'Available' : 'Not Available'}"></span></p>
+
+    <hr>
+
+    <div class="button-container">
+        <form action="/confirmRoomBooking" method="post">
+            <button type="submit" name="confirm" value="yes">Yes</button>
+            <button type="submit" name="confirm" value="no">No</button>
+        </form>
+    </div>
+</div>
+</div>
+</body>
+</html>

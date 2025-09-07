@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Event Search</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        p[style*="color: red"] {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        #results {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            width: 80%;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #results h2 {
+            color: #27ae60;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        #results p {
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        #results hr {
+            border: none;
+            height: 1px;
+            background-color: #ddd;
+            margin: 10px 0;
+        }
+
+        #results h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #8e44ad;
+            text-align: center;
+        }
+
+        #results div[th\\] {
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #fafafa;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        #results strong {
+            color: #34495e;
+        }
+
+        #results span {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+<h1>Search for Events</h1>
+
+<form id="searchForm" style="text-align: center; margin-bottom: 20px;">
+    <input type="text" id="eventName" placeholder="Enter event name" />
+</form>
+
+<p id="error" style="color: red; text-align: center;"></p>
+
+<div id="results">
+</div>
+
+<script>
+    let allEvents = [];
+
+    window.onload = function () {
+        fetch('/event/all')
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                allEvents = data;
+                displayEvents(allEvents);
+            })
+            .catch(error => {
+                console.error('Error fetching events:', error);
+                document.getElementById('error').textContent = 'Failed to load events. Please try again later.';
+            });
+    };
+
+    function displayEvents(events) {
+        const resultsDiv = document.getElementById('results');
+        if (events.length === 0) {
+            resultsDiv.innerHTML = '<p>No events available.</p>';
+            return;
+        }
+
+        let resultsHtml = '';
+        events.forEach(event => {
+            resultsHtml += `
+                <div>
+                    <h2 style="text-transform: capitalize">${event.name}</h2>
+                    <p><strong>Location:</strong> ${event.location}</p>
+                    <p><strong>Date:</strong> ${event.date}</p>
+                    <p><strong>Ticket Price:</strong> ${event.ticketPrice}</p>
+                    <button onclick="window.location.href='/confirmEventBooking/${event.id}'">Book</button>
+                </div>
+                <hr>
+            `;
+        });
+        resultsDiv.innerHTML = resultsHtml;
+    }
+
+    document.getElementById('eventName').addEventListener('input', function () {
+        const searchTerm = this.value.toLowerCase();
+        const filteredEvents = allEvents.filter(event =>
+            event.name.toLowerCase().includes(searchTerm)
+        );
+        displayEvents(filteredEvents);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #3498db;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        nav {
+            background-color: #e9ecef;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav button {
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        nav button:hover {
+            background-color: #0056b3;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        section {
+            margin-bottom: 20px;
+        }
+
+        section h2 {
+            margin-bottom: 10px;
+            color: #0056b3;
+        }
+
+        section p {
+            font-size: 18px;
+            background: #f8f9fa;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        #statisticsButton {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Notification Statistics</h1>
+</header>
+<nav>
+    <button onclick="window.location.href='/dashboard';">Back to Dashboard</button>
+    <form action="/statistics/form" method="post" style="display: inline;">
+        <button type="submit" id="statisticsButton">Load Statistics</button>
+    </form>
+</nav>
+<main>
+    <section>
+        <h2>Number of Successfully Sent Notifications</h2>
+        <p id="successCount"><span th:text="${successCount}"></span></p>
+    </section>
+    <section>
+        <h2>Number of Failed Notifications</h2>
+        <p id="failureCount"><span th:text="${failureCount}"></span></p>
+    </section>
+    <section>
+        <h2>Most Used Template</h2>
+        <p id="mostUsedTemplate"><span th:text="${mostUsedTemplate}"></span></p>
+    </section>
+    <section>
+        <h2>Most Notified Email</h2>
+        <p id="mostNotifiedEmail"><span th:text="${mostNotifiedEmail}"></span></p>
+    </section>
+</main>
+</body>
+</html>

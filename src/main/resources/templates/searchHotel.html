@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hotel Search</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #results {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            width: 80%;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #results h2 {
+            color: #27ae60;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        #results p {
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        #results hr {
+            border: none;
+            height: 1px;
+            background-color: #ddd;
+            margin: 10px 0;
+        }
+
+        #results h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #8e44ad;
+            text-align: center;
+        }
+
+        #results div[th\\] {
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #fafafa;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        #results strong {
+            color: #34495e;
+        }
+
+        #results span {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+<h1>Search for Hotels</h1>
+
+<form action="/hotel/search" method="get" id="searchHotel" style="text-align: center; margin-bottom: 20px;">
+    <input type="text" id="hotelName" placeholder="Enter hotel name" required />
+</form>
+
+<p id="error" style="color: red; text-align: center;"></p>
+
+<div id="results">
+    <script>
+        let allHotels = [];
+
+        // Function to display hotels
+        function displayHotels(hotels) {
+            const resultsDiv = document.getElementById('results');
+            if (hotels.length > 0) {
+                let hotelHtml = '';
+                hotels.forEach(hotel => {
+                    hotelHtml += `
+                    <h2 style="text-transform: capitalize">${hotel.name}</h2>
+                    <p><strong>Location:</strong> ${hotel.location}</p>
+                    <p><strong>Number of Rooms:</strong> ${hotel.numberOfRooms}</p>
+                    <h3>Available Rooms</h3>
+                `;
+
+                    hotel.rooms.forEach(room => {
+                        if (room.available) {
+                            hotelHtml += `
+                            <div>
+                                <p><strong>Room ID:</strong> ${room.roomId}</p>
+                                <p><strong>Type:</strong> ${room.type}</p>
+                                <p><strong>Night Price:</strong> $${room.pricePerNight}</p>
+                                <button onclick="window.location.href='/confirmRoomBooking/${room.roomId}/${hotel.hotelId}'">Book</button>
+                                <hr>
+                            </div>
+                        `;
+                        }
+                    });
+
+                    hotelHtml += '<hr>';
+                });
+
+                resultsDiv.innerHTML = hotelHtml;
+            } else {
+                resultsDiv.innerHTML = '<p>No hotels found matching that name.</p>';
+            }
+        }
+
+        // Fetch all hotels when the page loads
+        window.onload = function () {
+            fetch('/hotel/all')
+                .then(response => response.json())
+                .then(data => {
+                    allHotels = Array.isArray(data) ? data : [];
+                    displayHotels(allHotels); // Display all hotels on page load
+                })
+                .catch(error => {
+                    document.getElementById('error').textContent = 'Failed to load hotels. Please try again later.';
+                });
+        };
+
+        document.getElementById('hotelName').addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+            const filteredHotels = allHotels.filter(hotel =>
+                hotel.name.toLowerCase().includes(searchTerm)
+            );
+            displayHotels(filteredHotels);  // Corrected function name
+        });
+    </script>
+</div>
+</body>
+</html>

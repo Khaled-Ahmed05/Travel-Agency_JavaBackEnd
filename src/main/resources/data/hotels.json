@@ -1,0 +1,47 @@
+[
+  {
+    "hotelId": 1,
+    "name": "hotel sunshine",
+    "location": "paris, france",
+    "numberOfRooms": 50,
+    "rooms": [
+      {
+        "roomId": 1, "type": "single", "available": true, "pricePerNight": 100, "hotelId": 1
+      },
+      {
+        "roomId": 2, "type": "double", "available": false, "pricePerNight": 200, "hotelId": 1
+      },
+      {
+        "roomId": 3, "type": "suite", "available": true, "pricePerNight": 250, "hotelId": 1
+      }
+    ]
+  },
+  {
+    "hotelId": 2,
+    "name": "beach resort",
+    "location": "malibu, usa",
+    "numberOfRooms": 120,
+    "rooms": [
+      {
+        "roomId": 4, "type": "suite", "available": true, "pricePerNight": 300, "hotelId": 2
+      },
+      {
+        "roomId": 5, "type": "single", "available": true, "pricePerNight": 150, "hotelId": 2
+      }
+    ]
+  },
+  {
+    "hotelId": 3,
+    "name": "mountain retreat",
+    "location": "swiss alps, switzerland",
+    "numberOfRooms": 30,
+    "rooms": [
+      {
+        "roomId": 6, "type": "single", "available": true, "pricePerNight": 120, "hotelId": 3
+      },
+      {
+        "roomId": 7, "type": "suite", "available": false, "pricePerNight": 270, "hotelId": 3
+      }
+    ]
+  }
+]

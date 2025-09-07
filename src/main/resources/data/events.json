@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "name": "summer music festival",
+    "location": "central park, new york",
+    "date": "2024-07-15",
+    "ticketPrice": 50
+  },
+  {
+    "id": 2,
+    "name": "tech innovation conference",
+    "location": "swiss alps, switzerland",
+    "date": "2024-09-20",
+    "ticketPrice": 250
+  },
+  {
+    "id": 3,
+    "name": "art exhibition: modern masters",
+    "location": "swiss alps, switzerland",
+    "date": "2024-06-10",
+    "ticketPrice": 30
+  },
+  {
+    "id": 4,
+    "name": "food and wine festival",
+    "location": "malibu, usa",
+    "date": "2024-08-05",
+    "ticketPrice": 120
+  },
+  {
+    "id": 5,
+    "name": "winter wonderland parade",
+    "location": "malibu, usa",
+    "date": "2024-12-01",
+    "ticketPrice": 40
+  },
+  {
+    "id": 6,
+    "name": "international film festival",
+    "location": "paris, france",
+    "date": "2024-05-18",
+    "ticketPrice": 180
+  },
+  {
+    "id": 7,
+    "name": "rock 'n' roll marathon",
+    "location": "paris, france",
+    "date": "2024-10-10",
+    "ticketPrice": 60
+  }
+]
